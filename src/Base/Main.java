@@ -38,14 +38,14 @@ public class Main{
             switch (op){
                 case 1 -> {
 
-                    String nameProduto = scanner.nextLine();
+                    String nameProduto = scanner.next();
                     int qtdPRoduto = scanner.nextInt();
 
                     cliente.adicionarProdutoCarrinho(nameProduto, qtdPRoduto);
                 }
                 case 2 ->{
 
-                    String nameProduto = scanner.nextLine();
+                    String nameProduto = scanner.next();
 
                     cliente.removerProdutoCarrinho(nameProduto);
                 }
