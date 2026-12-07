@@ -3,7 +3,6 @@ package Base.Loja;
 import Base.Loja.ClasseAnonima.VerificacaoEstoque;
 
 public class CriandoProdutos {
-
         public static void montarEstoque() {
             Estoque e = Estoque.criarEstoque();
 

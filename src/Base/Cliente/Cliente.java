@@ -24,7 +24,6 @@ public class Cliente {
         return idade;
     }
 
-
     public void adicionarProdutoCarrinho(String nomeProduto, int qtd){
 
         carrinhoCompra.adicionarProdutoCarrinho(nomeProduto, qtd);

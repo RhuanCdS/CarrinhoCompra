@@ -26,7 +26,7 @@ public class Main{
 
         Cliente cliente = new Cliente("Cliente", 21);
 
-        int op = -1;
+        int op;
 
         do{
 
@@ -38,7 +38,11 @@ public class Main{
             switch (op){
                 case 1 -> {
 
+                    Estoque.listarProdutos();
+
+                    System.out.println("Nome do Produto: ");
                     String nameProduto = scanner.next();
+                    System.out.println("Quantidade que deseja: ");
                     int qtdPRoduto = scanner.nextInt();
 
                     cliente.adicionarProdutoCarrinho(nameProduto, qtdPRoduto);

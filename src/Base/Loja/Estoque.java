@@ -10,7 +10,7 @@ public class Estoque {
 
     private static Estoque instancia;
 
-    private final HashMap<String, Produto> estoque = new HashMap<>();
+    private static final HashMap<String, Produto> estoque = new HashMap<>();
     private final LinkedList<VerificacaoEstoque> verificacaoEstoques = new LinkedList<>();
 
     private Estoque(){}
@@ -77,19 +77,21 @@ public class Estoque {
         });
     }
 
-    public void excluirProduto(String p){
+    //Caso venha a precisar no Futuro Function de excluir produto
+   /* public void excluirProduto(String p){
+
         if(!estoque.containsKey(p.toUpperCase())){
             throw new IllegalArgumentException("Produto não encontrado no estoque.");
         }
 
         estoque.remove(p.toUpperCase());
-    }
+    }*/
 
     public void adicionarVerificacao(VerificacaoEstoque v){
         verificacaoEstoques.add(v);
     }
 
-    public  void varificandoProdutos(){
+    public void varificandoProdutos(){
 
         estoque.forEach((k, v) -> {
             if(v.getQtd() < 3){
@@ -101,11 +103,13 @@ public class Estoque {
         });
     }
 
-    public void listarProdutos(){
+    public static void listarProdutos(){
+        System.out.println("======= Produtos =======");
         estoque.forEach((k, v) -> {
-            System.out.println("\nNome: " + estoque.get(k).getNome());
-            System.out.println("Quantidade: " + estoque.get(k).getQtd());
+            System.out.println("Nome: " + estoque.get(k).getNome() +
+            " | " + "Qtd: " + estoque.get(k).getQtd());
         });
+        System.out.println("=========================");
     }
 
 }
