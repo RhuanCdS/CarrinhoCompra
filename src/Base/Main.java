@@ -10,7 +10,7 @@ public class Main{
 
     static void mostrarOp(){
         System.out.println("" +
-                "=== OPÇÔES - Carrinho ===\n" +
+                "\n=== OPÇÔES - Carrinho ===\n" +
                 "1 - Adicionar Produto\n" +
                 "2 - Remover Produto\n" +
                 "3 - Verificar Carrinho\n" +
@@ -53,7 +53,8 @@ public class Main{
 
                     cliente.removerProdutoCarrinho(nameProduto);
                 }
-
+                //Case 2 mostrar o carrinho e dps dps excluir o produto + fazer a verificação do carrihno caso não
+                //tenha produto mostrar mensagem
                 case 3 ->{
                     cliente.verificarCarrinho();
                 }
