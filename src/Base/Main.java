@@ -11,7 +11,7 @@ import java.util.Scanner;
 public class Main{
 
     static void mostrarOp(){
-        System.out.println("" +
+        System.out.println(
                 "\n=== OPÇÔES - Carrinho ===\n" +
                 "1 - Adicionar Produto\n" +
                 "2 - Remover Produto\n" +
@@ -28,14 +28,14 @@ public class Main{
 
         Cliente cliente = new Cliente("Cliente", 21);
 
+        Scanner scanner = new Scanner(System.in);
+
         int op;
 
         do{
 
             mostrarOp();
-
-            Scanner scanner = new Scanner(System.in);
-            op = scanner.nextInt();
+            op = Integer.parseInt(scanner.nextLine());
 
             switch (op){
                 case 1 -> {
@@ -43,32 +43,30 @@ public class Main{
                     Estoque.listarProdutos();
 
                     System.out.println("Nome do Produto: ");
-                    String nameProduto = scanner.next();
+                    String nameProduto = scanner.nextLine();
                     System.out.println("Quantidade que deseja: ");
-                    int qtdPRoduto = scanner.nextInt();
+                    int qtdPRoduto = Integer.parseInt(scanner.nextLine());
 
                     cliente.adicionarProdutoCarrinho(nameProduto, qtdPRoduto);
                 }
                 case 2 ->{
 
-                    cliente.verificarCarrinho();
+                    if (!cliente.verificarCarrinho()){
+                       break;
+                    }
 
                     System.out.println("Nome do Produto que deseja excluir do carrinho: ");
-                    String nameProduto = scanner.next();
+                    String nameProduto = scanner.nextLine();
 
                     cliente.removerProdutoCarrinho(nameProduto);
                 }
 
-                case 3 ->{
-                    cliente.verificarCarrinho();
-                }
-
-                case 0 -> {
-                    System.out.println("Programa encerrado.");
-                    scanner.close();
-                }
+                case 3 ->cliente.verificarCarrinho();
+                case 0 -> System.out.println("Programa encerrado.");
             }
+
         }while(op != 0);
+        scanner.close();
 
 
 

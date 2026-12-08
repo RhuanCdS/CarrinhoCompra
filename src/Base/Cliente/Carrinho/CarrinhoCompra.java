@@ -39,7 +39,12 @@ public class CarrinhoCompra {
 
     }
 
-    public void verificarCarrinho(){
+    public boolean verificarCarrinho(){
+
+        if(carrinho.isEmpty()){
+            System.out.println("Carrinho vazio!!!");
+            return false;
+        }
 
         System.out.println("============= Seu Carrinho: ==============\n");
         for (ItemCarrinho n: carrinho){
@@ -50,6 +55,8 @@ public class CarrinhoCompra {
         System.out.println("\n========================================\n");
         System.out.println("Valor total do carrinho: ");
         System.out.printf("R$ %.2f%n", valorTotal());
+
+        return true;
     }
 
 }

@@ -1,7 +1,6 @@
 package Base.Cliente;
 
 import Base.Cliente.Carrinho.CarrinhoCompra;
-import Base.Cliente.Carrinho.ItemCarrinho;
 
 public class Cliente {
 
@@ -34,8 +33,10 @@ public class Cliente {
         carrinhoCompra.removerProdutoCarrinho(nomeProduto);
     }
 
-    public void verificarCarrinho(){
-        carrinhoCompra.verificarCarrinho();
+    public boolean verificarCarrinho(){
+        boolean tF = carrinhoCompra.verificarCarrinho();
+        return tF;
+
     }
 
 }
