@@ -1,9 +1,11 @@
 package Base;
 
+import Base.Cliente.Carrinho.CarrinhoCompra;
 import Base.Cliente.Cliente;
 import Base.Loja.CriandoProdutos;
 import Base.Loja.Estoque;
 
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main{
@@ -49,12 +51,14 @@ public class Main{
                 }
                 case 2 ->{
 
+                    cliente.verificarCarrinho();
+
+                    System.out.println("Nome do Produto que deseja excluir do carrinho: ");
                     String nameProduto = scanner.next();
 
                     cliente.removerProdutoCarrinho(nameProduto);
                 }
-                //Case 2 mostrar o carrinho e dps dps excluir o produto + fazer a verificação do carrihno caso não
-                //tenha produto mostrar mensagem
+
                 case 3 ->{
                     cliente.verificarCarrinho();
                 }
